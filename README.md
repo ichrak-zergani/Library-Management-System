@@ -49,7 +49,7 @@ Le projet vise à développer une application simple et efficace permettant de g
   ## 🗄️ Conception de la Base de Données
 
   ### 1. Modèle Conceptuel de Données (MCD)
-  (cahier_de_charge/MCD.drawio,png)[MCD]
+  ![MCD](cahier_de_charge/MCD.drawio,png)
 
   ### 2. Modèle Logique de Données (MLD)
-  (cahier_de_charge/MLD.drawio,png)[MLD]
+  ![MLD](cahier_de_charge/MLD.drawio,png)
