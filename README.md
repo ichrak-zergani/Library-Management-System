@@ -54,7 +54,7 @@ Le projet vise à développer une application simple et efficace permettant de g
 </p>
 
   ### 2. Modèle Logique de Données (MLD)
- <p align="center">
+  <p align="center">
   <img src="cahier_de_charge/MLD.drawio.png" alt="Modèle Conceptuel de Données (MCD)" width="85%">
 </p>
 
