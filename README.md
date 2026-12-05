@@ -44,3 +44,12 @@ Le projet vise à développer une application simple et efficace permettant de g
 - Chaque emprunt doit avoir une date de retour prévue.
 
 - > 📥 **[Télécharger le Cahier des Charges original](cahier_de_charge/LIBERARY.docx)**
+  
+  --
+  ## 🗄️ Conception de la Base de Données
+
+  ### 1. Modèle Conceptuel de Données (MCD)
+  (cahier_de_charge/MCD.drawio,png)[MCD]
+
+  ### 2. Modèle Logique de Données (MLD)
+  (cahier_de_charge/MLD.drawio,png)[MLD]
