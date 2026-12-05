@@ -43,4 +43,4 @@ Le projet vise à développer une application simple et efficace permettant de g
 - Un livre ne peut être emprunté que si un exemplaire est disponible.
 - Chaque emprunt doit avoir une date de retour prévue.
 
-- > 📥 **[Télécharger le Cahier des Charges original] (LIBERARY.docx)**
+- > 📥 **[Télécharger le Cahier des Charges original](LIBERARY.docx)**
