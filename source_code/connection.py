@@ -17,4 +17,19 @@ def connecte_db():
     except mysql.connector.Error as e:
         print("Erreur :", e)
         return None
-connecte_db()
+
+    
+# connecte_db()
+#  def afficher_livres():
+#     db = connecte_db()
+#     if db:
+#         cursor = db.cursor()
+#         sql = "SELECT * FROM LIVRE"
+#         cursor.execute(sql)
+#         livres = cursor.fetchall()
+#         for livre in livres:
+#             print(livre)
+#         cursor.close()
+#         db.close()
+
+# afficher_livres()
