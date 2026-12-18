@@ -1,36 +1,146 @@
 from connection import connecte_db
 
-# Afficher la liste des livres 
-def afficher_livres():
-    db = connecte_db()
-    if db:
-        cursor = db.cursor()
-        sql = "SELECT * FROM LIVRE"
-        cursor.execute(sql)
-        livres = cursor.fetchall()
-        for livre in livres:
-            print(livre)
-        cursor.close()
-        db.close()
-afficher_livres()
+class Livre:
+    def __init__(self, id_livre, titre, isbn, annee_publication, nombre_exemplaires, id_categorie, nombre_disponible=None):
+        self.id_livre = id_livre
+        self.titre = titre
+        self.isbn = isbn
+        self.annee_publication = annee_publication
+        self.nombre_exemplaires = nombre_exemplaires
+        self.id_categorie = id_categorie
+        if nombre_disponible is None:
+            self.nombre_disponible = nombre_exemplaires
+        else:
+            self.nombre_disponible = nombre_disponible
 
-# AJOUTER UN LIVRE
-def ajouter_livre(titre, isbn, annee_publication,
-                  nombre_exemplaires, id_categorie):
-    db = connecte_db()
-    if db:
-        cursor = db.cursor()
-        sql = """
-        INSERT INTO LIVRE
-        (titre, isbn, annee_publication,nombre_exemplaires, id_categorie)
-         VALUES (%s, %s, %s, %s, %s)
-        """
-        valeurs = (
-            titre, isbn, annee_publication,
-            nombre_exemplaires, id_categorie
-        )
-        cursor.execute(sql, valeurs)
-        db.commit()
-        print("Livre ajouté avec succès !")
-        cursor.close()
-        db.close()
+# Ajouter un livre
+    def ajouter(self):
+        if self.nombre_exemplaires < 0:
+            print("Erreur : nombre d'exemplaires invalide !")
+            return
+        if not 0 <= self.nombre_disponible <= self.nombre_exemplaires:
+            print("Erreur : nombre disponible invalide !")
+            return
+        db = connecte_db()
+        if db:
+            cursor = db.cursor()
+            sql = """
+                INSERT INTO livre
+                (titre, isbn, annee_publication, nombre_exemplaires, id_categorie, nombre_disponible)
+                VALUES (%s, %s, %s, %s, %s, %s)
+            """
+            valeurs = (
+                self.titre,
+                self.isbn,
+                self.annee_publication,
+                self.nombre_exemplaires,
+                self.id_categorie,
+                self.nombre_disponible
+            )
+            cursor.execute(sql, valeurs)
+            db.commit()
+            print("Livre ajouté avec succès !")
+            cursor.close()
+            db.close()
+
+# Afficher tous les livres
+    @staticmethod
+    def afficher():
+        db = connecte_db()
+        if db:
+            cursor = db.cursor()
+            sql = """
+                SELECT livre.*, categorie.nom_categorie
+                FROM livre
+                INNER JOIN categorie
+                ON livre.id_categorie = categorie.id_categorie
+            """
+            cursor.execute(sql)
+            livres = cursor.fetchall()
+            for livre in livres:
+                print(livre)
+            cursor.close()
+            db.close()
+
+# Modifier un livre
+    def modifier(self):
+        if self.nombre_exemplaires < 0:
+            print("Erreur : nombre d'exemplaires invalide !")
+            return
+        db = connecte_db()
+        if db:
+            cursor = db.cursor()
+
+            # Récupérer le nombre de livres déjà empruntés
+            cursor.execute("""
+                SELECT nombre_exemplaires - nombre_disponible
+                FROM livre
+                WHERE id_livre = %s
+            """, (self.id_livre,))
+
+            resultat = cursor.fetchone()
+
+            if resultat is None:
+                print("Livre introuvable !")
+                cursor.close()
+                db.close()
+                return
+
+            nombre_emprunte = resultat[0]
+
+            if self.nombre_exemplaires < nombre_emprunte:
+                print("Erreur : le nombre total est inférieur aux livres empruntés !")
+                cursor.close()
+                db.close()
+                return
+
+            self.nombre_disponible = self.nombre_exemplaires - nombre_emprunte
+
+            sql = """
+                UPDATE livre
+                SET titre = %s,
+                    isbn = %s,
+                    annee_publication = %s,
+                    nombre_exemplaires = %s,
+                    id_categorie = %s,
+                    nombre_disponible = %s
+                WHERE id_livre = %s
+            """
+            valeurs = (
+                self.titre,
+                self.isbn,
+                self.annee_publication,
+                self.nombre_exemplaires,
+                self.id_categorie,
+                self.nombre_disponible,
+                self.id_livre
+            )
+
+            cursor.execute(sql, valeurs)
+            db.commit()
+            print("Livre modifié avec succès !")
+            cursor.close()
+            db.close()
+# Supprimer un livre
+    @staticmethod
+    def supprimer(id_livre):
+        db = connecte_db()
+        if db:
+            cursor = db.cursor()
+            cursor.execute("""
+                SELECT nombre_exemplaires - nombre_disponible
+                FROM livre
+                WHERE id_livre = %s
+            """, (id_livre,))
+            resultat = cursor.fetchone()
+            if resultat is None:
+                print("Livre introuvable !")
+            elif resultat[0] > 0:
+                print("Impossible : ce livre possède des emprunts en cours !")
+            else:
+                sql = "DELETE FROM livre WHERE id_livre = %s"
+                cursor.execute(sql, (id_livre,))
+                db.commit()
+                print("Livre supprimé avec succès !")
+            cursor.close()
+            db.close()
