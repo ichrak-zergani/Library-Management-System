@@ -12,7 +12,39 @@ class Livre:
             self.nombre_disponible = nombre_exemplaires
         else:
             self.nombre_disponible = nombre_disponible
+            
+ # Vérification des données
+    def verifier_donnees(self):
+        if not self.titre or not self.titre.strip():
+            print("Erreur : le titre est obligatoire !")
+            return False
 
+        if not self.isbn or not str(self.isbn).strip():
+            print("Erreur : ISBN obligatoire !")
+            return False
+
+        if not isinstance(self.annee_publication, int) or self.annee_publication <= 0:
+            print("Erreur : année de publication invalide !")
+            return False
+
+        if not isinstance(self.nombre_exemplaires, int) or self.nombre_exemplaires < 0:
+            print("Erreur : nombre d'exemplaires invalide !")
+            return False
+
+        if not isinstance(self.nombre_disponible, int):
+            print("Erreur : nombre disponible invalide !")
+            return False
+
+        if not 0 <= self.nombre_disponible <= self.nombre_exemplaires:
+            print("Erreur : nombre disponible invalide !")
+            return False
+
+        if not isinstance(self.id_categorie, int) or self.id_categorie <= 0:
+            print("Erreur : catégorie invalide !")
+            return False
+
+        return True
+    
 # Ajouter un livre
     def ajouter(self):
         if self.nombre_exemplaires < 0:
@@ -142,5 +174,28 @@ class Livre:
                 cursor.execute(sql, (id_livre,))
                 db.commit()
                 print("Livre supprimé avec succès !")
+            cursor.close()
+            db.close()
+
+# Rechercher un livre par titre ou ISBN
+    @staticmethod
+    def rechercher(mot_cle):
+        db = connecte_db()
+        if db:
+            cursor = db.cursor()
+            sql = """
+                SELECT *
+                FROM livre
+                WHERE titre LIKE %s OR isbn LIKE %s
+            """
+            valeur = (f"%{mot_cle}%", f"%{mot_cle}%")
+            cursor.execute(sql, valeur)
+            livres = cursor.fetchall()
+            if livres:
+                print("Résultat de la recherche :")
+                for livre in livres:
+                    print(livre)
+            else:
+                print("Aucun livre trouvé !")
             cursor.close()
             db.close()

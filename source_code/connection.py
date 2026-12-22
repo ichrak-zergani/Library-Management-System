@@ -10,26 +10,12 @@ def connecte_db():
             password="",
             database="library_management"
         )
-
-        print("Connexion réussie !")
-        return db
-
+        if db.is_connected():
+            print("Connexion réussie !")
+            return db
+        
     except mysql.connector.Error as e:
-        print("Erreur :", e)
+        print("Erreur de connexion à la base de données :", e)
         return None
 
-    
-# connecte_db()
-#  def afficher_livres():
-#     db = connecte_db()
-#     if db:
-#         cursor = db.cursor()
-#         sql = "SELECT * FROM LIVRE"
-#         cursor.execute(sql)
-#         livres = cursor.fetchall()
-#         for livre in livres:
-#             print(livre)
-#         cursor.close()
-#         db.close()
-
-# afficher_livres()
+ 

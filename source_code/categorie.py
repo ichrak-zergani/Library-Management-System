@@ -1,4 +1,4 @@
-from source_code.connection import connecte_db
+from connection import connecte_db
 
 class Categorie:
     def __init__(self, id_categorie, nom_categorie, description):

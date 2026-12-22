@@ -58,3 +58,18 @@ class Auteur:
             cursor.close()
             db.close()
 
+# Supprimer un auteur
+    def supprimer(self):
+        db = connecte_db()
+        if db:
+            cursor = db.cursor()
+            sql = "DELETE FROM auteur WHERE id_auteur = %s"
+            valeurs = (self.id_auteur,)
+            cursor.execute(sql, valeurs)
+            db.commit()
+            if cursor.rowcount > 0:
+                print("Auteur supprimé avec succès !")
+            else:
+                print("Auteur introuvable !")
+            cursor.close()
+            db.close()
