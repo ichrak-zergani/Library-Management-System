@@ -255,7 +255,6 @@ def menu_emprunt():
         else:
             print("Choix invalide !")
 
-
 # Gestion des relations auteur-livre
 def menu_ecrire():
     while True:
@@ -295,7 +294,6 @@ def menu_ecrire():
 def menu_statistiques():
     print("\n===== GESTION DES STATISTIQUES =====")
     Statistiques.afficher()
-
 
 # Menu principal
 def main():
@@ -343,7 +341,6 @@ def main():
 
         else:
             print("Choix invalide !")
-
 
 if __name__ == "__main__":
     main()
