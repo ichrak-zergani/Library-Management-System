@@ -163,8 +163,11 @@ def menu_lecteur():
             prenom = input("Prénom : ")
             email = input("Email : ")
             telephone = input("Téléphone : ")
+            date_inscription = input("Date d'inscription (AAAA-MM-JJ) : ")
 
-            lecteur = Lecteur(None, nom, prenom, email, telephone)
+            lecteur = Lecteur(
+                None, nom, prenom, email, telephone, date_inscription
+        )
             lecteur.ajouter()
 
         elif choix == "2":
@@ -176,12 +179,12 @@ def menu_lecteur():
             prenom = input("Prénom : ")
             email = input("Email : ")
             telephone = input("Téléphone : ")
+            date_inscription = input("Date d'inscription (AAAA-MM-JJ) : ")
 
             lecteur = Lecteur(
-                id_lecteur, nom, prenom, email, telephone
+                id_lecteur, nom, prenom, email, telephone, date_inscription
             )
             lecteur.modifier()
-
         elif choix == "4":
             id_lecteur = saisir_entier("ID lecteur : ")
             Lecteur.supprimer(id_lecteur)
